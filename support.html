@@ -36,6 +36,53 @@
   li { margin: 0.4rem 0; }
   footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid rgba(128,128,128,.35); font-size: 0.9rem; color: gray; }
   nav.back { margin-bottom: 2rem; font-size: 0.95rem; }
+  /* 個人情報の取得に関する同意 */
+  .consent-box {
+    max-height: 22rem;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid rgba(128,128,128,.45);
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+  .consent-box:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .consent-title { font-weight: 700; font-size: 1rem; margin: 0 0 0.6rem; }
+  .consent-box dl { margin: 0; }
+  .consent-box dt { font-weight: 700; margin-top: 0.9rem; }
+  .consent-box dd { margin: 0.1rem 0 0; }
+  .consent-box .consent-note { margin: 1rem 0 0; padding-top: 0.6rem; border-top: 1px solid rgba(128,128,128,.35); }
+  .consent-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin: 1rem 0 0.25rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .consent-check input { width: 1.5rem; height: 1.5rem; margin: 0.3rem 0 0; flex-shrink: 0; accent-color: #33302b; cursor: pointer; }
+  .consent-alert { color: #b3261e; font-weight: 600; margin: 0.25rem 0 0; }
+  .mail-btn {
+    display: inline-block;
+    padding: 0.7rem 1.6rem;
+    border-radius: 999px;
+    background: #33302b;
+    color: #fffdf8;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .mail-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; }
+  .small { font-size: 0.9rem; }
+  @media (prefers-color-scheme: dark) {
+    /* 上の .contact の背景指定が先頭のダーク用指定を上書きしていたため、ここで改めて指定する */
+    .contact { background: #2a2723; }
+    .consent-box { background: #2a2723; }
+    .consent-check input { accent-color: #eae6df; }
+    .consent-alert { color: #ffb4ab; }
+    .mail-btn { background: #eae6df; color: #201e1b; }
+  }
 </style>
 </head>
 <body>
@@ -46,10 +93,55 @@
 
 <h2>お問い合わせ窓口</h2>
 <p>アプリの使い方のご質問、不具合のご連絡、その他のご相談は、メールで受け付けています。お気軽にお問い合わせください。</p>
+<p>お問い合わせの前に、下の「個人情報の取得に関する同意について」をお読みいただき、同意の欄にチェックを入れてください。</p>
+
+<div class="consent-box" role="region" aria-labelledby="consent-title" tabindex="0">
+  <p class="consent-title" id="consent-title">個人情報の取得に関する同意について</p>
+  <dl>
+    <dt>事業者の名称</dt>
+    <dd>株式会社NEXASPARK</dd>
+    <dt>個人情報保護管理者の氏名又は職名、所属及び連絡先</dt>
+    <dd>個人情報保護管理者：代表取締役　木村優太<br>
+    メール：<a href="mailto:support@nexaspark.org">support@nexaspark.org</a></dd>
+    <dt>個人情報の利用目的</dt>
+    <dd>スマートフォンアプリ「こころ」に関するお問い合わせ（使い方のご質問、不具合のご連絡、その他のご相談）に回答するため</dd>
+    <dt>個人情報の第三者提供について</dt>
+    <dd>取得した個人情報は法令等による場合を除いて第三者に提供することはありません。</dd>
+    <dt>個人情報の取扱いの委託について</dt>
+    <dd>取得した個人情報の取扱いの全部又は一部を委託することがあります。</dd>
+    <dt>個人情報を与えなかった場合に生じる結果</dt>
+    <dd>個人情報のご提供は任意です。ただし、お問い合わせに必要な個人情報をご提供いただけない場合は、お問い合わせ内容に回答できない可能性があります。</dd>
+    <dt>保有個人データの開示等及び問い合わせ窓口について</dt>
+    <dd>ご本人からの請求により、当社が保有する保有個人データに関する開示、利用目的の通知、内容の訂正・追加又は削除、利用停止、消去及び第三者提供の停止、第三者提供記録の開示に応じます。<br>
+    ご連絡窓口は、下記「当社の個人情報の取扱いに関する苦情、相談等の問合せ先」を参照してください。</dd>
+    <dt>本人が容易に認識できない方法による個人情報の取得</dt>
+    <dd>クッキーやウェブビーコン等を用いるなどして、本人が容易に認識できない方法による個人情報の取得は行っておりません。</dd>
+    <dt>個人情報の安全管理措置について</dt>
+    <dd>取得した個人情報については、漏洩、滅失又はき損の防止と是正、その他個人情報の安全管理のために必要かつ適切な措置を講じます。<br>
+    お問い合わせにおいて取得した個人情報は、当社内において保管期間を定め、保管期間経過後は削除又は破棄いたします。</dd>
+    <dt>個人情報保護方針</dt>
+    <dd>当社ホームページの<a href="https://www.nexaspark.jp/privacy" target="_blank" rel="noopener">個人情報保護方針</a>をご覧ください。</dd>
+    <dt>当社の個人情報の取扱いに関する苦情、相談等の問合せ先</dt>
+    <dd>【個人情報お問い合わせ窓口】<br>
+    個人情報保護管理者：代表取締役　木村優太<br>
+    住所：神奈川県横浜市都筑区中川中央1丁目21番3号<br>
+    メール：<a href="mailto:support@nexaspark.org">support@nexaspark.org</a></dd>
+  </dl>
+  <p class="consent-note">※お客様との通話は、内容確認の目的で録音させていただく場合がございます。</p>
+</div>
+
+<label class="consent-check" for="consent">
+  <input type="checkbox" id="consent">
+  <span>上記「個人情報の取得に関する同意について」に同意する</span>
+</label>
+<p class="consent-alert" id="consent-alert" role="alert" hidden>メールを送る前に、上の「同意する」にチェックを入れてください。</p>
+
 <div class="contact">
-  <p class="mail"><a href="mailto:yuta.kimura@nexaspark.org">yuta.kimura@nexaspark.org</a></p>
+  <p><a class="mail-btn" href="mailto:yuta.kimura@nexaspark.org" data-requires-consent>メールで問い合わせる</a></p>
+  <p class="mail">yuta.kimura@nexaspark.org</p>
   <p>2〜3営業日以内の返信を心がけています。<br>
   お問い合わせの際は、お使いの機種（例: iPhone、Android のスマートフォン）と、困っていることをお書きください。</p>
+  <p class="small">※メールでお問い合わせいただく場合も、上記「個人情報の取得に関する同意について」に同意のうえお送りください。</p>
 </div>
 
 <h2>よくあるご質問</h2>
@@ -84,5 +176,32 @@
   <p>運営者: NEXASPARK<br>
   アプリ名: こころ（KokoroAI）</p>
 </footer>
+<script>
+// 同意欄にチェックが入るまで「メールで問い合わせる」を押せないようにする。
+// JavaScript が無効な環境ではボタンはそのまま使える（同意のお願いは本文に記載）。
+(function () {
+  var box = document.getElementById('consent');
+  var alertEl = document.getElementById('consent-alert');
+  var links = document.querySelectorAll('[data-requires-consent]');
+  function sync() {
+    for (var i = 0; i < links.length; i++) {
+      if (box.checked) links[i].removeAttribute('aria-disabled');
+      else links[i].setAttribute('aria-disabled', 'true');
+    }
+    if (box.checked) alertEl.hidden = true;
+  }
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function (e) {
+      if (box.checked) return;
+      e.preventDefault();
+      alertEl.hidden = false;
+      box.focus();
+    });
+  }
+  box.addEventListener('change', sync);
+  window.addEventListener('pageshow', sync);
+  sync();
+})();
+</script>
 </body>
 </html>
